@@ -7518,7 +7518,7 @@ const FTS=[
  {t:'f2',g:null,a:'top',on:()=>{const r=!!ftRes();if(r)FTRS=1;return r},el:ftRes,skip:()=>FTRS&&ftFb()&&!ftRes()},
  {t:12,g:null,a:'left',on:ftFb,el:()=>ftQ('#app [data-n=btnClose]')},
  {t:13,g:[471,106],a:'bottom',on:ftHome,el:()=>ftQ('[data-home=sj]')},
- {t:14,g:null,a:'bottom',on:()=>tab===2&&JZT===0&&!document.querySelector('.qypop,.hiov'),el:()=>ftQ('#app [data-n=btnPick3]')},
+ {t:14,g:null,a:'bottom',on:()=>tab===2&&JZT===0&&!document.querySelector('.qypop,.hiov'),el:()=>ftQ('#app [data-ftpick="3"]')||ftQ('#app [data-n=btnPick3]')},
  {t:15,g:[0,0],a:'right',on:()=>!!ftQ('.qypop [data-n=btnClose]'),el:()=>ftQ('.qypop [data-n=btnClose]'),/* 招募結果視窗已經被關掉（教學提示出現前就點掉）就直接進下一步 */skip:()=>S.ftg&&(!window.FTG_T||Date.now()-window.FTG_T>2500)&&!document.querySelector('.qypop,.hiov,.rceff')},
  {t:16,g:[304,96],a:'left',on:()=>tab===2&&(!!ftQ('.rcb')||!document.querySelector('.qypop,.hiov')),el:()=>ftQ('.rcb')||ftQ('#app [data-n=btnClose]'),stay:()=>!!ftQ('.rcb')},
  {t:17,g:[538,99],a:'bottom',on:ftHome,el:()=>ftQ('[data-home=bz]')},
@@ -8302,7 +8302,7 @@ function jx4(R){const bg=R.querySelector('[data-im="fix_bg_juxianzhuang"]');if(!
  const bw=128,bh=54,ob1=C.querySelector('[data-n="btnPick1"]'),by=ob1?parseFloat(ob1.style.top)+4:329,lx=[75,393,709,709+OFF].map(l=>l+93);
  const mk=(x,t,dis,fn)=>{const d=P(x,by,bw,bh,`<button style="position:relative;width:100%;height:100%;border:0;background:none;padding:0;cursor:pointer">${qaImg('btn_06_up',bh)}<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${gtImg(t,300,null,24)}</span></button>`);d.style.pointerEvents='auto';const b=d.querySelector('button');b.style.pointerEvents='auto';b.disabled=dis;if(dis)b.style.filter='grayscale(.8)';b.onclick=fn;return d};
  TIERS.forEach((T,k)=>{const ob=C.querySelector(`[data-n="btnPick${k+1}"]`),x=lx[k];const tk10=(S.items.ID069||0)>=XUNN[k]*10,c10=T.cost*10;
-  mk(x-bw-4,'尋訪',!!(ob&&ob.disabled),()=>ob&&!ob.disabled&&ob.onclick());
+  {const d1=mk(x-bw-4,'尋訪',!!(ob&&ob.disabled),()=>ob&&!ob.disabled&&ob.onclick());const b1=d1.querySelector('button');if(b1)b1.setAttribute('data-ftpick',k+1)/* 新手教學用：聚賢莊改版後原本的 btnPick 被隱藏，教學改找這顆新按鈕 */}
   mk(x+4,'十連抽',busy,async()=>{if(busy)return;if(!tk10&&!has('gold',c10)){toast(`十連抽需要元寶 ${c10}（或尋俠令 ${XUNN[k]*10}）`);return}if(!(await askYes(`${T.n}十連抽，消耗${tk10?`尋俠令×${XUNN[k]*10}`:`元寶 ${c10}`}，確定嗎？`,'十連抽')))return;recruit(k,10)})});
  {const x=lx[3];const yl=async n=>{if(busy)return;const c=YLC*n,tn=YLT*n,tk=(S.items.ID069||0)>=tn;if(!tk&&!has('gold',c)){toast(`${n>1?'十連抽':'尋訪'}需要元寶 ${c}（或尋俠令 ${tn}）`);return}if(!(await askYes(`億里挑一${n>1?'十連抽':'尋訪'}，消耗${tk?`尋俠令×${tn}`:`元寶 ${c}`}，確定嗎？`,'億里挑一')))return;recruitY(n)};
   mk(x-bw-4,'尋訪',busy,()=>yl(1));mk(x+4,'十連抽',busy,()=>yl(10))}}
