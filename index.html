@@ -427,14 +427,14 @@ nav .bm{white-space:nowrap}
 .hlscl .hcs{display:grid!important;grid-template-columns:repeat(6,1fr);gap:7px;overflow-x:hidden!important;overflow-y:auto!important;flex:1;min-height:0;scroll-snap-type:none;cursor:default;scrollbar-width:thin;scrollbar-color:#b8904a transparent;align-content:start}
 .hlscl .hcs::-webkit-scrollbar{display:block;width:8px}.hlscl .hcs::-webkit-scrollbar-thumb{background:#b8904a;border-radius:4px}
 .hlscl .hc{flex:none;padding:0 4px 5px;font-size:11px;min-width:0}
-.hlscl .hc .hct,.hlscl .hc .hcr+.hcr{display:none}
+.hgt{display:none}.hlscl .hc .hct,.hlscl .hc .hcr{display:none}.hlscl .hcf .hgt{display:block;position:absolute;left:3px;top:2px;z-index:3;zoom:.62;line-height:0}
 .hlscl .hcst:empty{display:none}
 .hlscl .hch{margin:0 -4px;padding:3px 2px}.hlscl .hch b{font-size:14px}
-.hlscl .hcf{height:78px}.hlscl .hcf .rendi{width:80px;left:50%}.hlscl .hitap{zoom:.58}
-.hlscl .zoom{width:22px;height:22px}
+.hlscl .hcf{height:86px;overflow:hidden;align-items:flex-start;margin-top:2px}.hlscl .hcf .rendi{display:none}.hlscl .hitap{zoom:.95;margin-top:-22px}
+.hlscl .zoom{width:22px;height:22px;right:3px;bottom:3px}.hlscl .zoom img{width:100%}
 .hlscl .hcr{padding:2px 6px;margin-top:3px;justify-content:center}.hlscl .hcr>span:first-child{display:none}
-.hlscl .hcb{height:28px;margin-top:4px}.hlscl .hcb img{height:17px}
-.hlscl .hcl{font-size:11px;margin:1px 0 0;white-space:nowrap}
+.hlscl .hcb{height:28px;margin-top:2px}.hlscl .hcb img{height:17px}
+.hlscl .hcl{font-size:11px;margin:0;white-space:nowrap}
 .hlscl .ycz2{width:54px}
 .hlscl .sct{zoom:.62;text-align:center;white-space:nowrap;margin-top:2px}
 .shgrid{overflow-x:hidden!important;overflow-y:auto!important;padding:8px 8px 12px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#b8904a #1a0c08}
@@ -6685,13 +6685,13 @@ function scard(id){const H=HM[id],o=S.heroes[id],r=H.r||0,sp=S.souls[id]||0;let 
  if(o){const t=tpInfo(id);if(t.n>=t.cap)st=`<span class="scs">已突破上限</span>`;else if(sp>=t.cost){st=`<span class="scs">可突破</span>`;btn=`<button class="hcb" data-star="${id}">${qaImg('art_font_btn_tupo',28)||'<span class="otx">突破</span>'}</button>`}else st=`<span class="scs red lid">到${t.cost}可突破</span>`}
  else{const c=hireCost(id);if(sp>=c){st=`<span class="scs">可招募</span>`;btn=`<button class="hcb" data-hire="${id}">${qaImg('art_font_btn_zhaomu',28)||'<span class="otx">招募</span>'}</button>`}else st=`<span class="scs red lid">到${c}可招募</span>`}
  return`<div class="hc sc"><div class="hch"><b class="gn${r}">${esc(H.n)}</b></div>
- <div class="hcf"><img class="rendi" src="a/ui/hero/rendi.png" alt=""><span class="hitap" data-hinfo="${id}" title="人物素質">${pvImg(id,120)}</span>${o?`<span class="scy">${qaImg('art_font_yizhaomu_sm',30)||'已招募'}</span>`:''}</div>
+ <div class="hcf"><img class="rendi" src="a/ui/hero/rendi.png" alt=""><span class="hitap" data-hinfo="${id}" title="人物素質">${pvImg(id,120)}</span>${o?`<span class="scy">${qaImg('art_font_yizhaomu_sm',30)||'已招募'}</span>`:''}<span class="hgt">${gtag(r)}</span></div>
  <div class="hcr"><span>品級：</span>${gtag(r)}</div><div class="hcr"><span>擁有數量：</span><b class="lid">${sp}</b></div><div class="sct">${st}</div>${btn}</div>`}
 const zwtH=on=>QY&&on>=0?`<div class="dzwt qy" data-sl="${[2,6,1,4,5,3,7][on]}"><div class="qa" style="left:0;top:0">${QY.L.zwt}</div></div>`:'';
 // 原作 HeroListSlotView：主畫面進弟子列表（mainView）每張卡是「傳功」（開傳功畫面，該弟子為繼承者）；佈陣選人（deployView）是「上陣」、佈陣換人（changeView）是「換人」
 function hcard(id,soul){if(soul)return scard(id);const H=HM[id],o=S.heroes[id],r=H.r||0,on=S.team.indexOf(id),sp=S.souls[id]||0;
  return`<div class="hc"><div class="hch"><b class="gn${r}">${esc(H.n)}</b></div>${soul?'':`<div class="hcst">${QY&&awOK(id)?[1,2,3,4,5].filter(i=>i<=(o.awk||0)).map(i=>qaImg(i<=(o.awp||0)?'ui_icn_xingJ':'ui_icn_xing_liang_big',22)).join(''):''}</div>`}<div class="hcl${soul?'':' nobm'}">${soul?(o?`魂魄 ${sp}/${tpInfo(id).cost}・突破 +${o.tp||0}`:`魂魄 ${sp}/${hireCost(id)}`):`<span style="color:#222;zoom:.66">${cyTxt(`${o.lv}級(+${o.tp||0})`)}</span>`}</div>
- <div class="hcf"><img class="rendi" src="a/ui/hero/rendi.png" alt=""><span class="hitap" data-hinfo="${id}" title="人物素質">${pvImg(id,120)}</span>${o&&o.bg&&o.bg.s>=3?`<span class="hzs">${qaImg('font_icn_zhuanshenghuo',40)}</span>`:''}${soul?'':`<button class="zoom" data-hsel="${id}" aria-label="詳情"><img src="a/ui/hero/zoom.png" alt=""></button>`}${on>=0?`<img class="ycz2" src="a/ui/hero/ycz.png" alt="已出戰"><span class="hzw">${zwtH(slotOf(id))}</span>`:''}</div>
+ <div class="hcf"><img class="rendi" src="a/ui/hero/rendi.png" alt=""><span class="hitap" data-hinfo="${id}" title="人物素質">${pvImg(id,120)}</span>${o&&o.bg&&o.bg.s>=3?`<span class="hzs">${qaImg('font_icn_zhuanshenghuo',40)}</span>`:''}${soul?'':`<button class="zoom" data-hsel="${id}" aria-label="詳情"><img src="a/ui/hero/zoom.png" alt=""></button>`}${on>=0?`<img class="ycz2" src="a/ui/hero/ycz.png" alt="已出戰"><span class="hzw">${zwtH(slotOf(id))}</span>`:''}<span class="hgt">${gtag(r)}</span></div>
  <div class="hcr"><span>品級：</span>${gtag(r)}</div><div class="hcr"><span>身價：</span><span>${money('gold',heroVal(id))}</span></div><div class="hct">${esc(H.pd||'')}</div>
  ${soul?(o?(()=>{const t=tpInfo(id);return t.n>=t.cap?`<button class="hcb" disabled><span class="otx">已突破上限</span></button>`:`<button class="hcb" data-star="${id}" ${sp<t.cost?'disabled':''}><img src="a/ui/hero/tp.png" alt="突破"></button>`})():`<button class="hcb" data-hire="${id}" ${sp<hireCost(id)?'disabled':''}><span class="otx">招募</span></button>`)
   :BZPK?`<button class="hcb" data-tm="${id}">${BZPK.rep?'<img src="a/ui/hero/hr.png" alt="換人">':'<img src="a/ui/hero/sz.png" alt="上陣">'}</button>`:`<button class="hcb" data-cg="${id}"><img src="a/ui/hero/cg.png" alt="傳功"></button>`}</div>`}
