@@ -5646,7 +5646,7 @@ function jxAfter(){const old=document.querySelector('#app .jz');if(!old||!QY)ret
   const b=qn(R,'btnPick'+i);b.disabled=busy||(!f.ok&&!tk&&!has('gold',T.cost));b.onclick=()=>recruit(k,1)});
  // 尋俠令數量、抽弟子送魂魄名單（消費活動期間）
  {const ev=[1,2].map(k=>xfSoulPool(k));let t=`尋俠令：${S.items.ID069||0}`;if(ev[0]&&ev[1])t+=`　｜　抽弟子送魂魄（折扣季・甲級機率提高）：百里送 ${ev[0].map(x=>HM[x[0]].n+`(${x[1]}～${x[2]})`).join('、')}；萬里送 ${ev[1].map(x=>HM[x[0]].n+`(${x[1]}～${x[2]})`).join('、')}`;
-  qAdd(R,`<span class="nobm" style="font:700 15px ${FBA};color:#fff3c0;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;background:rgba(0,0,0,.7);padding:2px 10px;border-radius:10px">${t}</span>`,{l:20,t:468,w:920,h:24}).style.zIndex=50}
+  qAdd(R,`<span class="nobm" style="font:700 15px ${FBA};color:#f3dca8;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;background:rgba(20,6,6,.55);border:1px solid rgba(190,140,80,.4);padding:2px 14px;border-radius:10px">${t}</span>`,{l:20,t:450,w:920,h:24}).style.zIndex=50}
  qhide(R,'icnCreditPick2','icnCreditPick3');[[1,'元寶首刷必得乙級','#2a6ad8',356],[2,'元寶首刷必得甲級','#9a2ad0',654]].forEach(([k,t,c,x])=>{if(FIRSTG[k]!=null&&!(S.fp||{})[k])qAdd(R,`<span class="jxfirst nobm" style="color:${c}">${t}</span>`,{l:x,t:258,w:255,h:42})});
  // 聚魂條（原作 luckbar：100／250／600／1200）
  const jh=S.jh||0;let prev=0;D.lb.forEach(([v,nm],i)=>{const bar=qn(R,'mcBar'+(i+1)),p=Math.max(0,Math.min(1,(jh-prev)/(v-prev)));if(bar)bar.style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;prev=v;
