@@ -8065,10 +8065,18 @@ function ftueIntro(done){if(!D||!HM.HB211){done();return}FTUE=true;busy=true;SKI
  const b={A,E,steps,win:1};EVB={kind:'ftue',b,done:null};
  app.innerHTML=`<div class="card qyb">${canvasTag}<div id="log"></div></div>`;scene(b,'bg_guangmingding',{l:'武林正派',r:'魔教教主'});
  const talk=(L,go)=>{const Z=SC;if(!Z){go();return}let tm=null;const B=Z.sb={lines:L.map(([sd,k,t])=>['',t,Z.m[sd==='L'?k-1:A.length]]),i:0,t:now(),next:()=>{clearTimeout(tm);B.i++;B.t=now();if(B.i>=B.lines.length){Z.sb=null;go()}else tm=setTimeout(B.next,3500)}};tm=setTimeout(B.next,3500)};
- const fin=()=>{FTUE=false;busy=false;EVB=null;SC=null;SPD=SPD0;done()};
- talk([['L',2,'妖女，多行不義必自斃，你若就此投降，我們或許還可饒你一命。'],['R',2,'哼，最恨你們這些自稱正道的傢夥，真是虛偽之極。'],['L',6,'師叔，這等邪魔歪道，何必跟她費話。'],['L',1,'阿彌陀佛，除魔衛道，咱們就出手為武林除去此害吧。'],['R',2,'就憑你們這些不如流的功夫，接我一掌試試！']],()=>{
-  playBattle(b,()=>{SKIP=false;talk([['L',4,'各位，這妖女武功實在太高，咱們也不必跟她講什麼江湖規矩，一起上吧！'],['R',2,'你們這些偽君子還提什麼江湖規矩，當真不害躁！']],()=>{
-   neiliScene({nl:{A:[{h:'HB207',mp:1},{h:'VA001',mp:2},{h:'HC222',mp:3},{h:'HB211',mp:4}],E:[{h:'HA001',mp:9}],nA:[300,500],nE:[500,300],win:1},noSkip:1,ftue:1},fin)})})})}
+ /* 本版新增：開場光明頂戰鬥可按 Esc 或右下角「跳過」鈕略過（對話、戰鬥、決戰回合都可跳過） */
+ let skipped=0,ended=0,skb=null;
+ const kd=e=>{if(e.key==='Escape'){e.preventDefault();skipAll()}};
+ const fin=()=>{if(ended)return;ended=1;document.removeEventListener('keydown',kd,true);if(skb)skb.remove();FTUE=false;busy=false;EVB=null;SC=null;SPD=SPD0;SNDB=0;SKIP=false;done()};
+ const skipAll=()=>{if(ended||skipped)return;skipped=1;document.querySelectorAll('.nlov').forEach(e=>e.remove());fin()};
+ document.addEventListener('keydown',kd,true);
+ skb=document.createElement('button');skb.textContent=matchMedia('(pointer:fine)').matches?'跳過（Esc）':'跳過';
+ skb.style.cssText='position:fixed;right:16px;bottom:16px;z-index:20002;background:rgba(0,0,0,.6);color:#f3d9a0;border:1px solid rgba(243,217,160,.6);border-radius:8px;padding:8px 18px;font:700 16px sans-serif;cursor:pointer;opacity:.9';
+ skb.onclick=skipAll;document.body.appendChild(skb);
+ talk([['L',2,'妖女，多行不義必自斃，你若就此投降，我們或許還可饒你一命。'],['R',2,'哼，最恨你們這些自稱正道的傢夥，真是虛偽之極。'],['L',6,'師叔，這等邪魔歪道，何必跟她費話。'],['L',1,'阿彌陀佛，除魔衛道，咱們就出手為武林除去此害吧。'],['R',2,'就憑你們這些不如流的功夫，接我一掌試試！']],()=>{if(skipped)return;
+  playBattle(b,()=>{if(skipped)return;SKIP=false;talk([['L',4,'各位，這妖女武功實在太高，咱們也不必跟她講什麼江湖規矩，一起上吧！'],['R',2,'你們這些偽君子還提什麼江湖規矩，當真不害躁！']],()=>{if(skipped)return;
+   neiliScene({nl:{A:[{h:'HB207',mp:1},{h:'VA001',mp:2},{h:'HC222',mp:3},{h:'HB211',mp:4}],E:[{h:'HA001',mp:9}],nA:[300,500],nE:[500,300],win:1},noSkip:0,ftue:1},fin)})})})}
 // 本版：主畫面按鈕依目前開放的功能緊密排列（右側直排貼近收縮鍵由下往上、底部橫排由右往左），收縮時往收縮鍵收起
 function hbCompact(){const A=document.getElementById('app');if(!A||!A.querySelector('.hmenu'))return;const q=k=>A.querySelector(`.hb[data-home="${k}"]`);
  const col=['xn','lj','jh2','qy'].map(q).filter(Boolean),T=[404,312,220,128];col.forEach((e,i)=>{e.style.top=T[i]+'px';e.classList.add('hgrp');e.style.setProperty('--dy',(500-T[i])+'px')});
