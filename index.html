@@ -7184,7 +7184,8 @@ function shopLeft(i){const L=S.shl&&S.shl.d===DAY()?S.shl:(S.shl={d:DAY(),n:{}})
 function buyQty(nm,p,kind,max,cb){if(max<1){toast(kind==='s'?'銀兩不足':'元寶不足');return}qyLoad().then(()=>qyPop('gmdj',(R,close)=>{let q=1;const up=()=>{qtx(R,'txtNum',q);qtx(R,'txtPrice',p*q)};
  qtx(R,'txtDes',`您購買「${nm}」的數量`);qshow(R,'mcYuanshen',0);qshow(R,'mcCredit',kind!=='s');qshow(R,'mcCoin',kind==='s');
  R.querySelectorAll('[data-n="btnClose"]').forEach(e=>{pe2(e).onclick=close});
- pe2(qn(R,'btnMin')).onclick=()=>{q=1;up()};pe2(qn(R,'btnReduce')).onclick=()=>{q=Math.max(1,q-1);up()};pe2(qn(R,'btnAdd')).onclick=()=>{q=Math.min(max,q+1);up()};pe2(qn(R,'btnMax')).onclick=()=>{q=max;up()};
+ pe2(qn(R,'btnMin')).onclick=()=>{q=Math.max(1,q-10);up()};pe2(qn(R,'btnReduce')).onclick=()=>{q=Math.max(1,q-1);up()};pe2(qn(R,'btnAdd')).onclick=()=>{q=Math.min(max,q+1);up()};pe2(qn(R,'btnMax')).onclick=()=>{q=Math.min(max,q+10);up()};
+ {const nb=qn(R,'txtNum');if(nb){nb.style.cursor='pointer';nb.title='點數字＝買到最大量';nb.addEventListener('click',()=>{q=max;up()})}}
  pe2(qn(R,'btnConfirm')).onclick=()=>{close();cb(q)};up()}))}
 // 使用者要求：買完不要整頁重畫（會跳回第 1 頁、畫面晃動），只就地更新元寶／銀兩、持有數與按鈕
 function shRe(){if(shUpd())return;render()}
