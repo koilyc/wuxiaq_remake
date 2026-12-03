@@ -426,7 +426,8 @@ nav .bm{white-space:nowrap}
 .qy .gmin,.qy .ljpg{width:100%;height:100%;box-sizing:border-box;border:0;border-radius:8px;background:transparent;font:900 24px "Noto Sans TC",sans-serif;color:#3a2410;padding:0 12px;margin:0;outline:none}.qy .ljpg{background:#fff;font-size:20px;color:#222}
 .qy .jxtab{width:100%;height:100%;border:0;background:transparent;cursor:pointer;pointer-events:auto}.qy .jxslot{width:100%;height:100%;border:0;background:transparent;cursor:pointer;pointer-events:auto;border-radius:12px}.qy .jxslot:hover{box-shadow:0 0 12px #ffd76a inset}
 .qy .jxok{filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 10px #ffb020);animation:jxg 1.2s ease-in-out infinite alternate}@keyframes jxg{from{transform:scale(1)}to{transform:scale(1.08)}}
-.qy .jxfirst{display:block;width:max-content;margin:0 auto;padding:0 16px;text-align:center;font-size:19px;font-weight:700;line-height:26px;color:#fff6c0;border:2px solid #f0c060;border-radius:15px;box-shadow:0 0 8px rgba(240,160,32,.7);text-shadow:0 1px 2px #000;white-space:nowrap}
+.qy .jxic{position:absolute;top:0;width:220px;height:136px;box-sizing:border-box;padding:10px 12px;border-radius:12px;background:rgba(20,6,6,.55);border:1px solid rgba(190,140,80,.4);color:#f3dca8;font:700 17px/1.25 sans-serif;text-align:center}.jxic i{display:block;font-style:normal;font-size:14px;color:#d9b36a;margin-bottom:6px;letter-spacing:2px}.jxic p{margin:0 0 6px}.jxic p.s{font-size:14px;font-weight:600;color:#cfa86a}.jxic b{font-size:22px;color:#ffe08a;padding:0 3px}.jxic b.g3,.jxic b.g2{color:#d58cff}.jxic b.g2{color:#6ab0ff}
+.jxfirst{display:block;width:max-content;margin:0 auto;padding:0 16px;text-align:center;font-size:19px;font-weight:700;line-height:26px;color:#fff6c0;border:2px solid #f0c060;border-radius:15px;box-shadow:0 0 8px rgba(240,160,32,.7);text-shadow:0 1px 2px #000;white-space:nowrap}
 #jxi [data-n^="txtCd"]{color:rgb(35,156,60)!important;font-weight:900!important;font-size:20px!important}.jxpity{display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px 12px;margin:6px 0 2px;font-size:13px;color:#5a4a3a}.jxpity b{color:#b0300a}
 .bzb>.bzw,.bzb>.bzl2,.bzb>.zfw,.bzb>p{grid-column:1/-1;width:100%}.qy .bzic{position:absolute;left:0;top:0;display:block;width:86px;height:86px}.qy .bzbg{position:absolute;inset:0;border-radius:4px}.qy .bzbg.gb0{background:radial-gradient(circle at 50% 40%,#e0e0e0,#9a9a9a 60%,#5a5a5a)}.qy .bzbg.gb1{background:radial-gradient(circle at 50% 40%,#a8f09a,#3aa040 60%,#1a5a1e)}.qy .bzbg.gb2{background:radial-gradient(circle at 50% 40%,#a8d8ff,#3a80dc 60%,#16428a)}.qy .bzbg.gb3{background:radial-gradient(circle at 50% 40%,#e6b0ff,#9a3ad6 60%,#4e1480)}
 .qy .bzlk{color:#bbb}.qy .bzhit{width:100%;height:100%;border:0;background:transparent;cursor:pointer;pointer-events:auto;border-radius:14px}.qy .bzhit:hover{box-shadow:0 0 0 3px rgba(255,215,106,.5) inset}.qy .bzhit.on{box-shadow:0 0 0 4px #ffd76a inset,0 0 14px #ffd76a}
@@ -5631,7 +5632,7 @@ function ljRank(pg){const l=ljS(),P=Math.ceil((LJN-1)/10);pg=Math.max(1,Math.min
 function jxPayLbl(R){const e=qn(R,'mcchongzhi');if(!e)return;e.removeAttribute('data-im');Object.assign(e.style,{background:'url(a/ui/qy/font_xiaofei.png) center/contain no-repeat',left:'37px',top:'23px',width:'71px',height:'29px'})}
 // ---------- 聚賢莊（原作 a_bazaar_xiangyang_ui：十里俠名／百里俠蹤／萬里俠影＋聚魂條）----------
 function jxAfter(){const old=document.querySelector('#app .jz');if(!old||!QY)return;
- const w=document.createElement('div');w.className='qyw';w.innerHTML=`<div class="scl qyr" data-w="960" data-h="440"><div class="scli qy" id="jxi">${QY.L.jxs}</div></div>`;old.replaceWith(w);
+ const w=document.createElement('div');w.className='qyw';w.innerHTML=`<div class="scl qyr" data-w="960" data-h="640"><div class="scli qy" id="jxi">${QY.L.jxs}</div></div>`;old.replaceWith(w);
  const R=w.querySelector('#jxi');
  qhide(R,'mcFirst','mcSurpriseMarket','txtShockMarket','icnCreditPick4','txtSoulTimeDesc');
  qtx(R,'txtCoins',S.gold||0);qn(R,'btnClose').onclick=()=>{tab=0;MAPV=true;render()};qn(R,'btnPay').onclick=()=>vipInfo();jxPayLbl(R);
@@ -5652,9 +5653,13 @@ function jxAfter(){const old=document.querySelector('#app .jz');if(!old||!QY)ret
   const ly=qn(R,'mcLay'+(i+1));if(ly){const bt=qAdd(R,'<button class="jxslot"></button>',qAbs(ly,R)).querySelector('button');bt.title=`${nm}（需 ${v} 聚魂值）`;bt.onclick=()=>{if(!ok){toast(`${nm}：需聚魂值 ${v}（目前 ${jh}）`);return}jhClaim(i)}}});
  qtx(R,'txtJuxianDesc',ssP()?'抽弟子送魂魄活動期間，聚魂值活動暫停':'元寶招募增加聚魂值，抽取魂魄聚魂值歸零');qtx(R,'txtSoulCd',`目前聚魂值：${jh}`);
  jx4(R);
- // 下方留一條資訊列：尋俠令數量、本週加倍俠客（聚魂條與抽弟子送魂魄本版不開放，已移除）
- {const U=rupList(),pc="display:flex;align-items:center;height:30px;padding:0 16px;border-radius:15px;font:700 16px/1 sans-serif;white-space:nowrap;",d=document.createElement('div');d.className='qa qadd nobm';d.style.cssText='left:0;top:394px;width:960px;height:34px;display:flex;justify-content:center;align-items:center;gap:14px';
-  d.innerHTML=`<span style="${pc}color:#f3dca8;background:rgba(20,6,6,.55);border:1px solid rgba(190,140,80,.5)">尋俠令：${S.items.ID069||0}</span>${U&&U.length?`<span style="${pc}color:#fff6c0;background:linear-gradient(#d0303a,#8a1018);border:2px solid #f0c060;text-shadow:0 1px 2px #000">★本週加倍：${U.map(h=>HM[h].n).join('、')}</span>`:''}`;R.appendChild(d)}
+ // 下方資訊區：每欄的保底進度與價格，最下面一列放尋俠令數量、本週加倍俠客（聚魂條與抽弟子送魂魄本版不開放，已移除）
+ {const U=rupList(),CL=(['十里挑一','百里挑一','萬里挑一']).map((n,k)=>{const T=TIERS[k],g='丁丙乙甲'[PITY[k][0]];return{h:k===0?'今日免費 5 次':'保底進度',a:`再 <b>${pityLeft(k)}</b> 次必得<b class="g${PITY[k][0]}">${g}級</b>`,b:`單抽 ${T.cost} 元寶　十連 ${T.cost*10}`,c:`尋俠令 ${XUNN[k]}／${XUNN[k]*10}`}});
+  CL.push({h:'本週加倍',a:U&&U.length?U.map(h=>HM[h].n).join('、'):'每抽必得<b class="g3">甲級</b>',b:`單抽 ${YLC} 元寶　十連 ${YLC*10}`,c:`尋俠令 ${YLT}／${YLT*10}`});
+  const d=document.createElement('div');d.className='qa qadd nobm jxinfo';d.style.cssText='left:0;top:396px;width:960px;height:140px';
+  d.innerHTML=CL.map((x,k)=>`<div class="jxic" style="left:${4+236*k+8}px"><i>${x.h}</i><p>${x.a}</p><p class="s">${x.b}</p><p class="s">${x.c}</p></div>`).join('');R.appendChild(d);
+  const pc="display:flex;align-items:center;height:32px;padding:0 18px;border-radius:16px;font:700 17px/1 sans-serif;white-space:nowrap;",e=document.createElement('div');e.className='qa qadd nobm';e.style.cssText='left:0;top:560px;width:960px;height:36px;display:flex;justify-content:center;align-items:center;gap:14px';
+  e.innerHTML=`<span style="${pc}color:#f3dca8;background:rgba(20,6,6,.55);border:1px solid rgba(190,140,80,.5)">尋俠令：${S.items.ID069||0}</span>${U&&U.length?`<span style="${pc}color:#fff6c0;background:linear-gradient(#d0303a,#8a1018);border:2px solid #f0c060;text-shadow:0 1px 2px #000">★本週加倍：${U.map(h=>HM[h].n).join('、')}</span>`:''}`;R.appendChild(e)}
  bmApply(w);layoutScl()}
 // ---------- 佈陣（原作 a_buzhen_chuzhan_ui2_gai：3×3 出戰格、右側上陣人數／助威／稱號／總身價、當前陣法）----------
 const icnStyle=(h,z)=>{const m=HM[h];if(!m||m.icn==null)return icStyleN(h,z);const k=m.icn;return`background-image:url(a/ui/icn.webp?v=2);background-repeat:no-repeat;background-size:${16*z}px auto;background-position:${-(k%16)*z}px ${-Math.floor(k/16)*z}px`};
@@ -7462,6 +7467,7 @@ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===
 addEventListener('resize',()=>document.querySelectorAll('.hiov').forEach(fitOv));
 function layoutScl(){mobChk();document.querySelectorAll('.scl').forEach(e=>{const w=+e.dataset.w,i=e.firstElementChild,h=e.dataset.h==='auto'?i.offsetHeight:+e.dataset.h;let k=e.clientWidth/w,ox=0;
  if(MOB()&&!e.closest('.qypop')&&!e.closest('.hiov')){const dz=e.closest('.dz');if(dz)dz.style.maxWidth='';const top=e.getBoundingClientRect().top+scrollY,k2=Math.max(k*.45,(innerHeight-top-(e.closest('.bzp')?18:6))/h);if(k2<k){if(dz){dz.style.maxWidth=Math.round(w*k2+(dz.offsetWidth-e.clientWidth))+'px';k=e.clientWidth/w}else{ox=(e.clientWidth-w*k2)/2;k=k2}}}
+ if(!MOB()&&!e.closest('.qypop')&&!e.closest('.hiov')&&!e.closest('.dz')){/* 桌面：面板太高會讓頁面出現卷軸，依視窗高度縮到放得下（縮不到六成就維持原樣讓頁面捲動） */const top=e.getBoundingClientRect().top+scrollY,k2=(innerHeight-top-12)/h;if(k2<k&&k2>=k*.6){ox=(e.clientWidth-w*k2)/2;k=k2}}
  i.style.transform=`translateX(${ox}px) scale(${k})`;e.style.height=Math.round(h*k)+'px'})}
 function layoutHome(){layoutScl();const H=document.getElementById('home'),I=document.getElementById('homei');if(!H||!I)return;const cw=H.clientWidth;let Wl=Math.max(600,Math.min(960,cw/.62)),k=cw/Wl,ox=0;if(MOB()){Wl=960;const nv=document.querySelector('nav'),av=innerHeight-(nv?nv.getBoundingClientRect().height:0);k=Math.min(cw/960,av/640);ox=(cw-960*k)/2}H.classList.toggle('narrow',Wl<820);I.style.width=Wl+'px';I.style.transform=`translateX(${ox}px) scale(${k})`;H.style.height=Math.round(640*k)+'px'}
 window.addEventListener('resize',()=>layoutHome());window.addEventListener('orientationchange',()=>setTimeout(layoutHome,300));
@@ -8288,7 +8294,7 @@ function ylInfo(){const U=rupList(),nx=rupNext(),ov=jxLay('ylinfo');Object.assig
 function jx4(R){const bg=R.querySelector('[data-im="fix_bg_juxianzhuang"]');if(!bg)return;const B=qAbs(bg,R),SC=954/1268,OFF=314;
  let top=bg;while(top.parentElement&&top.parentElement!==R)top=top.parentElement;
  bg.style.background='url(a/ui/jx4b.webp?v=1) 0 0/954px 141px repeat';// 原背景只留桌子下方的暗紅底紋，攤位改由下面縮小的四欄圖顯示
- const C=document.createElement('div');C.className='qa';C.style.cssText=`left:${B.l}px;top:${B.t}px;width:1268px;height:402px;overflow:hidden;transform-origin:0 0;transform:scale(${SC});background:url(a/ui/jx4.webp?v=1) 0 0/1268px 561px no-repeat`;top.after(C);
+ const C=document.createElement('div');C.className='qa';C.style.cssText=`left:${B.l}px;top:${B.t}px;width:1268px;height:402px;overflow:hidden;transform-origin:0 0;transform:scale(${SC});background:url(a/ui/jx4.webp?v=2) 0 0/1268px 561px no-repeat`;top.after(C);
  const cand=[...R.querySelectorAll('[data-im],[data-n],.qadd')].filter(e=>e!==bg&&!e.contains(bg)&&e!==C&&!C.contains(e));
  const mv=[];for(const e of cand){if(mv.some(p=>p.contains(e)))continue;const a=qAbs(e,R);if(a.t>=B.t-12&&a.t<B.t+340&&a.l<960){mv.push(e);e._a=a}}
  for(const e of mv){C.appendChild(e);e.style.left=(e._a.l-B.l)+'px';e.style.top=(e._a.t-B.t)+'px'}
