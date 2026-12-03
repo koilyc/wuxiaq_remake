@@ -43,6 +43,7 @@
 :root[data-theme="dark"]{--bg:#121917;--card:#1b2522;--ink:#e6ece9;--mut:#8fa09a;--jade:#4fb59c;--seal:#e0705d;--line:#2d3b37;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
+/* 遊戲介面不要被反白選取（雙擊、拖曳、Ctrl+A 時整片變藍）；輸入框仍可選字 */body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{max-width:640px;margin:0 auto;padding:16px}
 h1{font-size:26px;font-weight:900;margin:0}
