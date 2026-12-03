@@ -7186,6 +7186,33 @@ function buyQty(nm,p,kind,max,cb){if(max<1){toast(kind==='s'?'銀兩不足':'元
  R.querySelectorAll('[data-n="btnClose"]').forEach(e=>{pe2(e).onclick=close});
  pe2(qn(R,'btnMin')).onclick=()=>{q=Math.max(1,q-10);up()};pe2(qn(R,'btnReduce')).onclick=()=>{q=Math.max(1,q-1);up()};pe2(qn(R,'btnAdd')).onclick=()=>{q=Math.min(max,q+1);up()};pe2(qn(R,'btnMax')).onclick=()=>{q=Math.min(max,q+10);up()};
  {const nb=qn(R,'txtNum');if(nb){nb.style.cursor='pointer';nb.title='點數字＝買到最大量';nb.addEventListener('click',()=>{q=max;up()})}}
+ /* 數量按鈕：-100 / -10 / -1 ｜數字｜ +1 / +10 / +100（原版只有 -- - + ++，本版自訂） */
+ try{const B=72,S=50,N=96,G=4,cy=320,x0=Math.round(482.5-(4*B+2*S+N+6*G)/2);
+  const xb100=x0,xb10=x0+B+G,xb1=xb10+B+G,xn=xb1+S+G,xp1=xn+N+G,xp10=xp1+S+G,xp100=xp10+B+G;
+  const bMin=qn(R,'btnMin'),bRed=qn(R,'btnReduce'),bAdd=qn(R,'btnAdd'),bMax=qn(R,'btnMax');
+  const cl=(s,l,w)=>{const c=s.cloneNode(true);c.removeAttribute('data-n');s.parentNode.appendChild(c);return c};
+  const m100=cl(bMin),p100=cl(bMax);
+  const pos=(e,l,w)=>{e.style.left=l+'px';e.style.width=w+'px'};
+  pos(m100,xb100,B);pos(bMin,xb10,B);pos(bRed,xb1,S);pos(bAdd,xp1,S);pos(bMax,xp10,B);pos(p100,xp100,B);
+  m100.onclick=()=>{q=Math.max(1,q-100);up()};p100.onclick=()=>{q=Math.min(max,q+100);up()};
+  pe2(m100);pe2(p100);
+  const gm=[...R.querySelectorAll('[data-im="art_font_btn_jianhao01"]')].sort((x,y)=>parseFloat(x.style.left)-parseFloat(y.style.left));
+  const gp=[...R.querySelectorAll('[data-im="art_font_btn_jiahao01"]')].sort((x,y)=>parseFloat(x.style.left)-parseFloat(y.style.left));
+  const put=(g,cx,s,h)=>{g.style.left=(cx-17)+'px';g.style.top=(cy-h/2)+'px';g.style.transformOrigin='50% 50%';g.style.transform='scale('+s+')'};
+  const cm=g=>g.cloneNode(true);
+  const gm3=[cm(gm[0]),cm(gm[0]),cm(gm[0])];gm3.forEach(g=>gm[0].parentNode.appendChild(g));
+  const gp3=[cm(gp[0]),cm(gp[0]),cm(gp[0])];gp3.forEach(g=>gp[0].parentNode.appendChild(g));
+  const cx=(l,w)=>l+w/2;
+  gm3.forEach((g,i)=>put(g,cx(xb100,B)+(i-1)*19,.47,11));
+  put(gm[0],cx(xb10,B)-12,.62,11);put(gm[1],cx(xb10,B)+12,.62,11);
+  put(gm[2],cx(xb1,S),.85,11);
+  put(gp[0],cx(xp1,S),.85,35);
+  put(gp[1],cx(xp10,B)-12,.62,35);put(gp[2],cx(xp10,B)+12,.62,35);
+  gp3.forEach((g,i)=>put(g,cx(xp100,B)+(i-1)*19,.47,35));
+  const nbox=[...R.querySelectorAll('div')].find(d=>d.style.left==='406px'&&d.style.top==='290px');
+  if(nbox){nbox.style.left=xn+'px';nbox.style.width=N+'px'}
+  const nt=qn(R,'txtNum');if(nt)nt.style.left=(xn+N/2)+'px';
+ }catch(e){console.error('buyQty layout',e)}
  pe2(qn(R,'btnConfirm')).onclick=()=>{close();cb(q)};up()}))}
 // 使用者要求：買完不要整頁重畫（會跳回第 1 頁、畫面晃動），只就地更新元寶／銀兩、持有數與按鈕
 function shRe(){if(shUpd())return;render()}
