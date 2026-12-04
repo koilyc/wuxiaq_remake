@@ -456,7 +456,7 @@ nav .bm{white-space:nowrap}
 .hlscl .hcs::-webkit-scrollbar{display:block;width:8px}.hlscl .hcs::-webkit-scrollbar-thumb{background:#b8904a;border-radius:4px}
 .hlscl .hc{flex:none;padding:0 4px 5px;font-size:11px;min-width:0}
 .hgt{display:none}.hlscl .hc .hct,.hlscl .hc .hcr{display:none}.hlscl .hcf .hgt{display:block;position:absolute;left:3px;top:2px;z-index:3;zoom:.62;line-height:0}
-/* 覺醒星星列：每張弟子卡固定預留一列（沒星星就留空），卡片大小一致；按鈕貼底 */.hlscl .hcst{height:15px;margin:2px 0 0;max-width:100%;overflow:hidden;flex-wrap:nowrap}.hlscl .hcst .qai{zoom:.68}.hlscl .hcf{margin-bottom:6px}
+/* 覺醒星星列：每張弟子卡固定預留一列（沒星星就留空），卡片大小一致；按鈕貼底 */.hlscl .hcst{height:12px;margin:2px 0 0;max-width:100%;overflow:hidden;flex-wrap:nowrap}.hlscl .hcst .qai{zoom:.52}/* 轉生符號：左上品級標籤正下方（右上留給陣型小圖） */.hlscl .hcf .hzs{left:3px;top:24px;zoom:.5}.hlscl .hcf{margin-bottom:6px}
 .hlscl .hch{margin:0 -4px;padding:3px 2px}.hlscl .hch b{font-size:14px}
 .hlscl .hcf{height:86px;overflow:hidden;align-items:flex-start;margin-top:2px}.hlscl .hcf .rendi{display:none}.hlscl .hitap{zoom:.95;margin-top:-22px}
 .hlscl .zoom{width:22px;height:22px;right:3px;bottom:3px}
@@ -5432,7 +5432,7 @@ function ljAfter(){if(EVB&&EVB.kind==='lj'&&!EVB.done){scene(EVB.b,'bg_huashan',
  {const lb=qn(T,'btnLibao');lb.onclick=ljDaily;/* 禮包鈕被自己平台的人物蓋住：拉到最上層 */lb.style.zIndex=60;lb.style.pointerEvents='auto';let p=lb.parentElement;while(p&&p!==T){if(getComputedStyle(p).position!=='static'&&!p.style.zIndex)p.style.zIndex=60;p=p.parentElement}}{const c=qn(T,'btnChat');if(c)c.onclick=()=>toast('單機版沒有聊天頻道')}(qn(T,'btnXiulian')||{}).onclick=()=>{const ids=S.team.filter(i=>S.heroes[i]);if(!ids.length)return;HDRET={tab:6,MAPV:false,xl:1};tab=1;XLV=ids[0];render()};/* 原作 XiuLianView 關閉＝popFullScreen：回論劍 */
  const sc=R.querySelector('#ljsc');sc.scrollTop=LJSC!=null?LJSC:sc.scrollHeight;let ly=sc.scrollTop;sc.onscroll=()=>{LJSC=sc.scrollTop;ljPlatMove(sc.scrollTop-ly);ly=sc.scrollTop};dragScrollY(sc);ljPlatAnim(R);
  {const w=R.closest('.qyw');if(w&&w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)*.6}if(g)toast(`論劍名次收益：聲望 +${g}`)}
-function dragScrollY(el){let sy=null,st=0,mv=0;el.addEventListener('mousedown',e=>{sy=e.clientY;st=el.scrollTop;mv=0});window.addEventListener('mousemove',e=>{if(sy==null)return;const d=e.clientY-sy;if(Math.abs(d)>4)mv=1;el.scrollTop=st-d*1.5});window.addEventListener('mouseup',()=>{sy=null});el.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=0}},true)}
+function dragScrollY(el){let sy=null,st=0,mv=0;el.addEventListener('mousedown',e=>{sy=e.clientY;st=el.scrollTop;mv=0});const mm=e=>{if(!el.isConnected){window.removeEventListener('mousemove',mm);window.removeEventListener('mouseup',mu);return}if(sy==null)return;const d=e.clientY-sy;if(Math.abs(d)>4)mv=1;el.scrollTop=st-d*1.5},mu=()=>{sy=null};window.addEventListener('mousemove',mm);window.addEventListener('mouseup',mu);/* 元素離開畫面後自動解除，避免舊畫面被監聽綁住無法回收（越玩越卡） */el.addEventListener('click',e=>{if(mv){e.stopPropagation();e.preventDefault();mv=0}},true)}
 // 點自己（平台上的自己）：同一個資訊視窗顯示自己的陣容，「查看詳情」進自己的弟子詳情，不能挑戰
 function ljMe(){const l=ljS(),hs=[];S.team.filter(id=>S.heroes[id]).forEach(id=>{hs[slotOf(id)]=id});return{name:S.sect,exp:l.exp,al:ljLevel(l.exp),win:l.win||0,lose:l.lose||0,hs,lv:0,fm:S.cfm,flv:((S.fm||{})[S.cfm]||{}).lv||1,me:1}}
 function ljInfo(r){const l=ljS(),me=r==='me',b=me?ljMe():ljBot(r);qyPop('ljxx',(R,close)=>{
@@ -7649,7 +7649,7 @@ function cyTxt(t){if(!CY)return esc(t);let o='';for(const ch of t){const m=CY.c[
 // 文字框內容超出固定高度時：外觀照原版（不加捲軸、不放大），改成可以在框內上下捲動（滑鼠滾輪／手指拖曳）看完整內容（本版自訂）
 function qScrollTxt(el){if(!el)return;Object.assign(el.style,{overflowY:'auto',overflowX:'hidden',pointerEvents:'auto',touchAction:'pan-y'});el.classList.add('nosb');dragPanY(el)}
 function dragPanY(el){let D=null;el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;D={y:e.clientY,t:el.scrollTop,k:(el.getBoundingClientRect().height/el.offsetHeight)||1}});
- window.addEventListener('pointermove',e=>{if(!D||!el.isConnected)return;el.scrollTop=D.t-(e.clientY-D.y)/D.k});window.addEventListener('pointerup',()=>{D=null});el.addEventListener('dragstart',e=>e.preventDefault());el.style.userSelect='none'}
+ const pm=e=>{if(!el.isConnected){window.removeEventListener('pointermove',pm);window.removeEventListener('pointerup',pu);return}if(!D)return;el.scrollTop=D.t-(e.clientY-D.y)/D.k},pu=()=>{D=null};window.addEventListener('pointermove',pm);window.addEventListener('pointerup',pu);el.addEventListener('dragstart',e=>e.preventDefault());el.style.userSelect='none'}
 function dragPan(el){if(!el)return;const k=()=>{const r=el.getBoundingClientRect();return r.width/el.offsetWidth||1};
  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;DP={el,sx:e.clientX,sl:el.scrollLeft,k:k(),moved:false}});
  el.addEventListener('dragstart',e=>e.preventDefault());
