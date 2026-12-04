@@ -8085,6 +8085,11 @@ function stagePanel(){if(QY)return`<div class="qyw"><div class="scl qyr" data-w=
 function fbAfter(){const R=document.getElementById('fbi');if(!R)return;const{d,i}=S.cur,x=LIST[d][i],L=CP.lv[x.li],ch=CP.ch[x.c],ls=chLevels(d,x.c),rec=ls.map(z=>CP.lv[z.li].r),st=stOf(d,i),lv=qyLv();
  const down=k=>{const b=qn(R,'tab'+(k+1));if(b)qIm(b,'btn_juxianzhuang_dowm')};down(d);
  [0,1,2].forEach(k=>{const b=qn(R,'tab'+(k+1)),has=difHas(k,x.c),can=has&&difOpen(k,x.c);if(b){b.dataset.dif=k;b.disabled=busy;b.style.display=has?'':'none'}qshow(R,'txt'+(k+1),has);if(k)qshow(R,'lock'+(k+1),has&&!can)});
+ /* 本版自訂：三個難度頁籤縮小到 80%（讓出右上角給「自動推關」按鈕；位置依比例重排，圖用 qIm 重新貼合新尺寸） */
+ if(!R.dataset.tabs){R.dataset.tabs=1;const sc=.8,T0=222,gap=178,tp=9+(62-62*sc)/2;[0,1,2].forEach(k=>{const b=qn(R,'tab'+(k+1));if(!b)return;const ol=T0+k*gap,nl=T0+k*gap*sc;
+  Object.assign(b.style,{left:nl+'px',top:tp+'px',width:171*sc+'px',height:62*sc+'px'});qIm(b,k===d?'btn_juxianzhuang_dowm':'btn_juxiangzhuang_up');
+  const mv=(e,stem)=>{if(!e)return;const l=parseFloat(e.style.left),t=parseFloat(e.style.top),w=parseFloat(e.style.width),h=parseFloat(e.style.height);Object.assign(e.style,{left:(nl+(l-ol)*sc)+'px',top:(tp+(t-9)*sc)+'px',width:w*sc+'px',height:h*sc+'px'});if(stem)qIm(e,stem)};
+  {const t=qn(R,'txt'+(k+1));if(t)mv(t,t.dataset.im)}if(k)mv(qn(R,'lock'+(k+1)),'ui_icn_xiaosuo')})}
  const cl=qn(R,'btnClose');if(cl)cl.id='tomap';const bs=qn(R,'btnStory');if(bs){bs.id='replay';bs.disabled=busy||!ch.st.length}
  qhide(R,'btnHelp');{const c=cfTick(),pb=qn(R,'pbTili');qtx(R,'txtTiliNum',`${c.tl}/${TLM()}`);if(pb)pb.style.clipPath=`inset(0 ${100-Math.min(100,c.tl/TLM()*100)}% 0 0)`;qtx(R,'str_ui_185','體力:')}
  qtx(R,'txtName',ch.n);qtx(R,'txtLevels',`(${Math.min(...rec)}-${Math.max(...rec)}級)`);{const n=qn(R,'txtName'),lv2=qn(R,'txtLevels');if(n&&lv2){Object.assign(n.style,{left:'478px',fontSize:'30px',transform:'translate(-100%,-50%)',top:'110px'});Object.assign(lv2.style,{left:'486px',transform:'translate(0,-50%)',top:'110px',color:'#ffe6a8'})}}
@@ -8102,8 +8107,8 @@ function fbAfter(){const R=document.getElementById('fbi');if(!R)return;const{d,i
   const set=(e,l,t,w,h)=>{if(e)Object.assign(e.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'})};set(sd,48,14,84,40);set(tb,146,9,48,48);set(tk,146,7,52,48);/* 原版位置：左上角、難度分頁左邊 */
   if(sd)qIm(sd,'art_font_btn_saodang');if(tb)qIm(tb,'fix_a_bg_buzhen_xuanzekuang');if(tk){qIm(tk,'fix_a_bg_buzhen_duigou');tk.style.display=FBSD?'':'none'}
   const h=qAdd(R,'<button class="jlhit" aria-label="掃蕩"></button>',{l:40,t:4,w:162,h:58});h.style.pointerEvents='auto';h.querySelector('button').onclick=()=>{FBSD=!FBSD;if(FBSD)toast('已勾選掃蕩：三星關卡按「闖」直接掃蕩');render()}}
-  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動推關'}</button>`,{l:791,t:20,w:88,h:44});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
-  {const gb=qAdd(R,'<button class="fbauto set nobm" type="button" aria-label="自動推關設定">⚙</button>',{l:757,t:20,w:30,h:44});gb.style.pointerEvents='auto';gb.querySelector('button').onclick=autoSet}
+  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動推關'}</button>`,{l:778,t:20,w:96,h:44});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
+  {const gb=qAdd(R,'<button class="fbauto set nobm" type="button" aria-label="自動推關設定">⚙</button>',{l:738,t:20,w:34,h:44});gb.style.pointerEvents='auto';gb.querySelector('button').onclick=autoSet}
  // 關卡清單
  const sc=qn(R,'mcScrollView'),box=qAdd(R,'',qBox(sc));box.classList.add('shbox','nosb');box.id='lvs';box.style.cursor='grab';dragPan(box);let X=0,selX=0;
  ls.forEach(z=>{const Lz=CP.lv[z.li],on=S.cur.i===z.i,ok=playable(d,z.i),sz=stOf(d,z.i),nd=document.createElement('div');nd.className='qa apvn';nd.style.cssText=`left:${X}px;top:0;width:178px;height:270px`;if(on)selX=X;X+=178;nd.innerHTML=QY.L.fbc1;box.appendChild(nd);
