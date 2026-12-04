@@ -43,7 +43,7 @@
 :root[data-theme="dark"]{--bg:#121917;--card:#1b2522;--ink:#e6ece9;--mut:#8fa09a;--jade:#4fb59c;--seal:#e0705d;--line:#2d3b37;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-/* 遊戲介面不要被反白選取（雙擊、拖曳、Ctrl+A 時整片變藍）；輸入框仍可選字 */body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+/* 遊戲介面不要被反白選取（雙擊、拖曳、Ctrl+A 時整片變藍）；輸入框仍可選字 */body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,canvas,video{-webkit-user-drag:none;user-drag:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 main{max-width:640px;margin:0 auto;padding:16px}
 h1{font-size:26px;font-weight:900;margin:0}
@@ -3572,6 +3572,7 @@ function vipPkg(t){const P=IM.drp[t];if(!P)return;qyPop('vipl',(R,close)=>{qhide
 // ---------- 奇遇（原作 qiyu：每日簽到〔江湖令〕・升級獎勵・勇闖魔教總壇・高人指點；版面由原作 CCBI 轉出）----------
 let QY=null,QYK='sign',EVB=null,MJV=false;
 // 介面圖集重建後座標會變：lay.json 不用快取，圖集網址加上版本參數，避免瀏覽器用到舊圖（舊圖配新座標會「破圖」或顯示錯字）
+/* 本版自訂：禁止瀏覽器原生拖曳（圖示／按鈕被拖出一個半透明殘影、或拖到網址列／桌面存成圖片）；輸入框內選取文字的拖曳不受影響 */document.addEventListener('dragstart',e=>{if(!(e.target&&e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()});
 /* 本版自訂：開啟時蓋一層「載入素材」畫面，等介面圖集都載入好才淡出，避免一開始看到破圖／空白圖示（最多等 15 秒，網路太慢或載入失敗也會自動放行） */function ldSet(t){const e=document.getElementById('ldt');if(e)e.textContent=t}function ldHide(){const o=document.getElementById('ldov');if(o&&!o.dataset.h){o.dataset.h=1;o.style.opacity='0';setTimeout(()=>o.remove(),450)}}setTimeout(ldHide,15000);
 let QYV=0;function qyLoad(){return QY?Promise.resolve(QY):fetch('a/qy/lay.json?v=lj8',{cache:'no-cache'}).then(r=>r.text()).then(t=>{QYV=t.length;return JSON.parse(t.replace(/a\/qy\/qa(\d+)\.webp/g,`a/qy/qa$1.webp?v=${QYV}`))}).then(j=>{QY=j;setTimeout(()=>{let left=0;const n=QY.PH?QY.PH.length:10;for(let i=0;i<n;i++){const m=img('a/qy/qa'+i+'.webp?v='+QYV);if(!(m.complete&&m.naturalWidth)){left++;const done=()=>{left--;ldSet(`載入素材 ${n-left}/${n}`);if(left===0){try{render()}catch(e){}ldHide()}};m.addEventListener('load',done,{once:true});m.addEventListener('error',()=>{const r=new Image();r.onload=done;r.src='a/qy/qa'+i+'.webp?v='+QYV+'&r=1'},{once:true})}if(m.decode)m.decode().catch(()=>{})}ldSet(`載入素材 ${n-left}/${n}`);if(left===0)ldHide()},300);// 預先載入並解碼所有介面圖集；全部載入完成後重畫一次，第一次開遊戲時圖示不會留白（網路慢或載入失敗時自動重試一次）// 預先載入並解碼所有介面圖集，避免第一次開某畫面時背景慢半拍
 if(j.T&&j.T.rd&&typeof D!=='undefined'&&D&&D.sk)for(const k in j.T.rd.sk)if(!D.sk[k])D.sk[k]=j.T.rd.sk[k];if(j.T&&j.T.yf2&&typeof D!=='undefined'&&D&&D.yf)for(const k in j.T.yf2)if(!D.yf[k])D.yf[k]=j.T.yf2[k];return QY})}
