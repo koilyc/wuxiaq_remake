@@ -3308,20 +3308,20 @@ function reward(d,i,first){
  return (tc?`【奇遇】${tc}。`:'')+`勝利！${mul>1?'（雙倍）':''}銀兩 +${coin}，聲望 +${swg}${out.length?'，獲得：'+out.join('、'):''}${ups.length?'。升級：'+ups.join('、'):''}`;
 }
 // 原作戰鬥報告（UI_buzhen/a_fight_baogao_ui＋a_fight_baogao_node）：完勝／大勝／險勝／敗北、戰鬥回合、評價星數、銀兩、出戰弟子經驗與等級、首次三星獎勵翻倍、重播／繼續
-/* 本版自訂：自動打下一關。勝利後自動關掉戰報（掉落改用提示顯示）、前進到下一關再出戰；戰敗、體力不足、今日次數用完、已打到最後一關、離開關卡畫面都會自動停止。畫面上方有「點此停止」 */
+/* 本版自訂：自動推關。勝利後自動關掉戰報（掉落改用提示顯示）、前進到下一關再出戰；戰敗、體力不足、今日次數用完、已打到最後一關、離開關卡畫面都會自動停止。畫面上方有「點此停止」 */
 let AUTOF=false;
-function autoBadge(){let e=document.getElementById('autob');if(!AUTOF){if(e)e.remove();return}if(!e){e=document.createElement('button');e.id='autob';e.type='button';e.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9998;padding:6px 16px;border:2px solid #d9b45a;border-radius:18px;background:#8a2012;color:#fff;font:900 15px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)';e.onclick=()=>autoStop('已停止自動打關');document.body.appendChild(e)}e.textContent='自動打下一關中・點此停止'}
+function autoBadge(){let e=document.getElementById('autob');if(!AUTOF){if(e)e.remove();return}if(!e){e=document.createElement('button');e.id='autob';e.type='button';e.style.cssText='position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9998;padding:6px 16px;border:2px solid #d9b45a;border-radius:18px;background:#8a2012;color:#fff;font:900 15px "Noto Sans TC",sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)';e.onclick=()=>autoStop('已停止自動推關');document.body.appendChild(e)}e.textContent='自動推關中・點此停止'}
 function autoStop(m){if(AUTOF){AUTOF=false;autoBadge();if(m)toast(m);try{if(!busy&&tab===0&&!MAPV)render()}catch(e){}}}
 let AUTOW=0;
 function autoNext(){if(!AUTOF)return;if(busy||document.querySelector('.qypop,.hiov')){/* 門派升級的恭喜視窗：停留約 2 秒後自動按確定（其他視窗不動，等你處理） */if(!busy){const b=document.querySelector('.qypop [data-n="btnShow"]');if(b&&++AUTOW>=3){AUTOW=0;b.click()}}setTimeout(autoNext,800);return}AUTOW=0;
- if(tab!==0||MAPV){autoStop('已離開關卡畫面，自動打關停止');return}
- const{d,i}=S.cur;if(!LIST[d][i]||!playable(d,i)){autoStop('已打到目前可挑戰的最後一關，自動打關停止');return}
+ if(tab!==0||MAPV){autoStop('已離開關卡畫面，自動推關停止');return}
+ const{d,i}=S.cur;if(!LIST[d][i]||!playable(d,i)){autoStop('已打到目前可挑戰的最後一關，自動推關停止');return}
  if(!S.team.length){autoStop('請先到佈陣安排出戰弟子');return}
- if(lcLeft(d,i)<=0){autoStop('這一關今日次數用完，自動打關停止');return}
- if(cfTick().tl<1){autoStop('體力不足，自動打關停止');return}
+ if(lcLeft(d,i)<=0){autoStop('這一關今日次數用完，自動推關停止');return}
+ if(cfTick().tl<1){autoStop('體力不足，自動推關停止');return}
  fight()}
 function autoAdv(d,i){if(!AUTOF)return;const c=S.cur;if(c.d===d&&c.i===i&&LIST[d][i+1]&&playable(d,i+1))S.cur={d,i:i+1};setTimeout(autoNext,900)}
-function autoToggle(){if(AUTOF){autoStop('已停止自動打關');return}if(busy)return;AUTOF=true;autoBadge();toast('自動打下一關：開始');autoNext()}
+function autoToggle(){if(AUTOF){autoStop('已停止自動推關');return}if(busy)return;AUTOF=true;autoBadge();toast('自動推關：開始');autoNext()}
 function fightReport(b,rr,R0,f3,d,i,op){if(!QY){qyLoad().then(()=>fightReport(b,rr,R0,f3,d,i,op));return}const win=b.win,bg=op?op.bg:CP.ch[LIST[d][i].c].bg;
  qyPop('fbg',(R,close)=>{{const g=document.createElement('div');g.className='qa';g.style.cssText=`left:0;top:74px;width:960px;height:566px;background:url(a/bg/${bg}.jpg) center 70%/cover`;R.insertBefore(g,R.firstChild)}
   qshow(R,'mcWinBg',win);qshow(R,'mcFailBg',!win);qshow(R,'mcFlower',win);qhide(R,'spKillBoss','spYouDead','txtDmgVal','txtDmg','txtDmgRank','txtDmgRankVal','spShengwangTitle','txtShengwangVal');
@@ -3336,7 +3336,7 @@ function fightReport(b,rr,R0,f3,d,i,op){if(!QY){qyLoad().then(()=>fightReport(b,
    qtx(nd,'txtHeroName',H.n);{const t=qn(nd,'txtHeroName');if(t){t.classList.add('nobm');Object.assign(t.style,{color:['#6a5a48','#2a8a30','#4a86d4','#b04ee0'][H.r||0],fontFamily:FB,fontWeight:'900',fontSize:'20px',textShadow:'0 0 2px #000'})}}
    qtx(nd,'txtHeroExp','+'+g);{const t=qn(nd,'txtHeroExp');if(t)t.style.color='#5fe07a'}qtx(nd,'txtHeroLevel',o?o.lv:lv0);qshow(nd,'mcHeroLevelUp',!!o&&o.lv>lv0);qhide(nd,'txtHeroLevelFull')}
   const back=()=>{close();const au=AUTOF&&!op&&win,dm=au&&last&&last.done&&/獲得/.test(last.done)?last.done.replace(/^勝利！/,''):'';const fin=()=>{LVHOLD=0;if(!op&&!busy){last=null;EVB=null;tab=0;MAPV=false;render()}setTimeout(lvupFlush,50);if(au)autoAdv(d,i);if(dm)toast(dm)};if(!op&&win&&R0&&R0.dr&&R0.dr.length&&!R0.drShown&&!au){R0.drShown=1;drShow(R0.dr,fin)}else fin()};FTRS=1;qn(R,'btnClose').onclick=back;qn(R,'btnContinue').onclick=back;
-  if(AUTOF&&!op){if(win)setTimeout(()=>{if(AUTOF&&document.body.contains(R))back()},1400);else autoStop('戰敗了，自動打關停止')}
+  if(AUTOF&&!op){if(win)setTimeout(()=>{if(AUTOF&&document.body.contains(R))back()},1400);else autoStop('戰敗了，自動推關停止')}
   qn(R,'btnReplay').onclick=()=>{close();if(busy)return;if(op){op.replay();return}const L0=last;busy=true;SKIP=false;last={b,li:LIST[d][i].li,d,i};render();playBattle(b,()=>{endGuard();busy=false;last=L0;render();fightReport(b,rr,R0,f3,d,i)})};
   qn(R,'btnUpgrade').onclick=()=>{close();tab=1;render()}})}
 function fight(){
@@ -8096,7 +8096,7 @@ function fbAfter(){const R=document.getElementById('fbi');if(!R)return;const{d,i
   const set=(e,l,t,w,h)=>{if(e)Object.assign(e.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'})};set(sd,48,14,84,40);set(tb,146,9,48,48);set(tk,146,7,52,48);/* 原版位置：左上角、難度分頁左邊 */
   if(sd)qIm(sd,'art_font_btn_saodang');if(tb)qIm(tb,'fix_a_bg_buzhen_xuanzekuang');if(tk){qIm(tk,'fix_a_bg_buzhen_duigou');tk.style.display=FBSD?'':'none'}
   const h=qAdd(R,'<button class="jlhit" aria-label="掃蕩"></button>',{l:40,t:4,w:162,h:58});h.style.pointerEvents='auto';h.querySelector('button').onclick=()=>{FBSD=!FBSD;if(FBSD)toast('已勾選掃蕩：三星關卡按「闖」直接掃蕩');render()}}
-  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動下一關'}</button>`,{l:728,t:12,w:130,h:42});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
+  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動推關'}</button>`,{l:735,t:20,w:130,h:44});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
  // 關卡清單
  const sc=qn(R,'mcScrollView'),box=qAdd(R,'',qBox(sc));box.classList.add('shbox','nosb');box.id='lvs';box.style.cursor='grab';dragPan(box);let X=0,selX=0;
  ls.forEach(z=>{const Lz=CP.lv[z.li],on=S.cur.i===z.i,ok=playable(d,z.i),sz=stOf(d,z.i),nd=document.createElement('div');nd.className='qa apvn';nd.style.cssText=`left:${X}px;top:0;width:178px;height:270px`;if(on)selX=X;X+=178;nd.innerHTML=QY.L.fbc1;box.appendChild(nd);
