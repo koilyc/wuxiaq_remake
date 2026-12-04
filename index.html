@@ -8102,8 +8102,8 @@ function fbAfter(){const R=document.getElementById('fbi');if(!R)return;const{d,i
   const set=(e,l,t,w,h)=>{if(e)Object.assign(e.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'})};set(sd,48,14,84,40);set(tb,146,9,48,48);set(tk,146,7,52,48);/* 原版位置：左上角、難度分頁左邊 */
   if(sd)qIm(sd,'art_font_btn_saodang');if(tb)qIm(tb,'fix_a_bg_buzhen_xuanzekuang');if(tk){qIm(tk,'fix_a_bg_buzhen_duigou');tk.style.display=FBSD?'':'none'}
   const h=qAdd(R,'<button class="jlhit" aria-label="掃蕩"></button>',{l:40,t:4,w:162,h:58});h.style.pointerEvents='auto';h.querySelector('button').onclick=()=>{FBSD=!FBSD;if(FBSD)toast('已勾選掃蕩：三星關卡按「闖」直接掃蕩');render()}}
-  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動推關'}</button>`,{l:772,t:20,w:92,h:44});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
-  {const gb=qAdd(R,'<button class="fbauto set nobm" type="button" aria-label="自動推關設定">⚙</button>',{l:728,t:20,w:38,h:44});gb.style.pointerEvents='auto';gb.querySelector('button').onclick=autoSet}
+  {const ab=qAdd(R,`<button class="fbauto${AUTOF?' on':''} nobm" type="button">${AUTOF?'停止自動':'自動推關'}</button>`,{l:791,t:20,w:88,h:44});ab.style.pointerEvents='auto';ab.querySelector('button').onclick=autoToggle}
+  {const gb=qAdd(R,'<button class="fbauto set nobm" type="button" aria-label="自動推關設定">⚙</button>',{l:757,t:20,w:30,h:44});gb.style.pointerEvents='auto';gb.querySelector('button').onclick=autoSet}
  // 關卡清單
  const sc=qn(R,'mcScrollView'),box=qAdd(R,'',qBox(sc));box.classList.add('shbox','nosb');box.id='lvs';box.style.cursor='grab';dragPan(box);let X=0,selX=0;
  ls.forEach(z=>{const Lz=CP.lv[z.li],on=S.cur.i===z.i,ok=playable(d,z.i),sz=stOf(d,z.i),nd=document.createElement('div');nd.className='qa apvn';nd.style.cssText=`left:${X}px;top:0;width:178px;height:270px`;if(on)selX=X;X+=178;nd.innerHTML=QY.L.fbc1;box.appendChild(nd);
