@@ -7281,7 +7281,11 @@ function libaoFill(R,C){C.innerHTML='';C.style.background='#0e2a30';const box=qA
  inner.querySelectorAll(':scope>.qa').forEach(d=>{{const e=qn(d,'txtName');if(e&&!e.dataset.l36){const t=e.textContent;e.dataset.l36=1;e.classList.add('nobm');e.innerHTML=l36Html(t,3,Math.min(1,200/([...t].length*32)))}}
   ['txtNum','txtOldPrice','txtNewPrice'].forEach(n=>{const e=qn(d,n);if(e){const t=e.textContent;e.classList.add('nobm');e.innerHTML=cyTxt(t)}});
   {const e=qn(d,'txtDes');if(e){e.removeAttribute('data-sc');Object.assign(e.style,{left:'26px',top:'339px',width:'200px',height:'50px',fontSize:'19px',lineHeight:'25px',color:'rgb(34,34,34)',whiteSpace:'normal',wordBreak:'break-all',textAlign:'left',transform:'none'});qScrollTxt(e)}}});
- qAdd(C,`<span class="qyhint nobm">原作常駐禮包：達到掌門等級後可特價購買一次（運鏢、鑄鏈大禮包與戰魂丹免費領取）。點放大鏡查看內容。</span>`,{l:20,t:500,w:920,h:40})}
+  /* 本版自訂：禮包卡片縮小排成格狀，固定高度、面板內上下捲動（原作是一排橫向拖曳，數量多會很長） */
+  {const cards=[...inner.querySelectorAll(':scope>.qa')],s=.6,cw=238*s,ch=477*s,gx=9,gy=8,cols=Math.max(1,Math.floor((950-gx)/(cw+gx))),rows=Math.ceil(cards.length/cols);
+   cards.forEach((d,i)=>{d.style.left=((i%cols)*(cw+gx)+4)+'px';d.style.top=(Math.floor(i/cols)*(ch+gy)+2)+'px';d.style.transformOrigin='0 0';d.style.transform=`scale(${s})`});
+   inner.style.width='950px';inner.style.height=(rows*(ch+gy)+4)+'px';box.style.overflowX='hidden';box.style.overflowY='auto';box.style.cursor='default';box.style.scrollbarWidth='thin';box.style.scrollbarColor='#b8904a transparent'}
+ qAdd(C,`<span class="qyhint nobm" style="white-space:normal;font-size:15px;line-height:20px;display:block">原作常駐禮包：達到掌門等級後可特價購買一次（運鏢、鑄鏈大禮包與戰魂丹免費領取）。點放大鏡查看內容。</span>`,{l:20,t:500,w:920,h:40})}
 function shopView0(){let h=`<div class="jz"><div class="jztop"><button data-jzt="0"><span class="otx">聚賢莊</span></button><button class="on" data-jzt="1"><span class="otx">商城</span></button><button disabled title="本版未開放"><span class="otx">禮包</span></button></div></div><div class="shp"><div class="shtabs"><button class="${SHT?'':'on'}" data-sht="0"><span class="otx">元寶商城</span></button><button class="${SHT?'on':''}" data-sht="1"><span class="otx">銀兩商店</span></button><span class="jzg">${SHT?money('silver',S.silver):money('gold',S.gold||0)}</span></div>`;
  if(SHT===0)h+=`<div class="shcat">${[['all','全部'],['package','寶箱'],['daily','日常'],['used','消耗']].map(([k,n])=>`<button class="${SHC===k?'on':''}" data-shc="${k}">${n}</button>`).join('')}</div>`;
  if(SHMSG){h+=`<p class="bmsg">${esc(SHMSG)}</p>`;SHMSG=''}
