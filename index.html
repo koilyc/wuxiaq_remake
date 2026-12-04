@@ -205,7 +205,7 @@ input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(
 .wmn{position:absolute;left:0;width:34px;display:flex;flex-direction:column;align-items:center;font:900 19px/20px "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#fff6dc;text-shadow:0 1px 2px #000}.wmn i{font-style:normal}.wml:not(.on) .wmn{color:#ddd}
 .wmlk{position:absolute;left:-2px;top:-34px;width:38px}.wms2{position:absolute;top:92px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,10,4,.8);color:#ffd76a;font-size:14px;font-weight:900;padding:0 6px;border-radius:8px}
 @media(max-width:600px){.fbh{flex-wrap:wrap}.fbn{order:3;flex-basis:100%}.fbst{margin-left:auto}}.fbjq.map{background:#0f4a52}.fbjq.map .otx{font-size:15px}
-.pv{display:inline-block;background:url(a/ui/previews.webp?v=3) no-repeat;flex:none}.pv.pvh{background-image:url(a/ui/previews2x.webp?v=1)}/* 立繪 AI 超解析度 2 倍版（Real-ESRGAN anime 模型），顯示尺寸 110 以上才用，小圖仍用原圖 */
+.pv{display:inline-block;background:url(a/ui/previews.webp?v=3) no-repeat;flex:none}.pv.pvh{background-image:url(a/ui/previews2x.webp?v=2)}/* 立繪 AI 超解析度 2 倍版（Real-ESRGAN anime 模型），顯示尺寸 140 以上（詳情大圖）才用，列表小圖仍用原圖，避免列表一次解碼 2400 萬像素大圖而變慢 */
 .bag.hero{padding-bottom:10px}.tip2{color:#e8dcb5;font-size:13px;margin:8px 2px}.tip2 b{color:#ffd76a}
 .hrow{position:relative;display:flex;align-items:center;gap:8px;background:#f3e6c8;border:2px solid #b8924a;border-radius:8px;padding:4px 8px 4px 4px;margin-bottom:6px;color:#4a3320}.hrow.on{border-color:#ffd76a;box-shadow:0 0 0 2px #ffd76a}
 .hpv{position:relative;width:88px;height:88px;flex:none}.hpv .rendi{position:absolute;left:4px;bottom:0;width:80px;opacity:.85}.hpv .pv{position:relative}
@@ -6327,7 +6327,7 @@ function heroCard(id,mode){const H=HM[id],o=S.heroes[id],on=S.team.indexOf(id),s
  <div class="hbtn">${on>=0?`<span class="pos">${RN[POSROW[on]]}</span>`:''}<button class="ob" data-tm="${id}">${on>=0?'<img src="a/ui/hero/hr.png" alt="換人">':'<img src="a/ui/hero/sz.png" alt="上陣">'}</button><button class="ob" data-hsel="${id}"><img src="a/ui/hero/xq.png" alt="詳情"></button></div>
  ${on>=0?'<img class="ycz" src="a/ui/hero/ycz.png" alt="已出戰">':''}</div>`;
  return h}
-const pvImg=(id,z)=>{const k=HM[id].pv;if(k==null)return'';const c=D.pvc;return`<span class="pv${z>=110?' pvh':''}" style="width:${z}px;height:${z}px;background-size:${c*z}px auto;background-position:${-(k%c)*z}px ${-Math.floor(k/c)*z}px"></span>`};
+const pvImg=(id,z)=>{const k=HM[id].pv;if(k==null)return'';const c=D.pvc;return`<span class="pv${z>=140?' pvh':''}" style="width:${z}px;height:${z}px;background-size:${c*z}px auto;background-position:${-(k%c)*z}px ${-Math.floor(k/c)*z}px"></span>`};
 
 // ---------- 弟子修煉（原作 xiulian：36 項修煉內容的品級、屬性、聲望花費、可修煉次數、刷新權重、成長值與上限）----------
 const XLK=['hp','ap','mp','dex','dp','hr','dr','chr','crr','cm','skill_add_rate','skill_add_ap','absorb_add_rate','absorb_add_dp','absorb_del_rate','absorb_del_dp'];
